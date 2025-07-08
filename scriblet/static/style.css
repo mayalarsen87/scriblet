@@ -1,0 +1,7 @@
+body { font-family: -apple-system, system-ui, sans-serif; max-width: 780px; margin: 2em auto; padding: 0 1em; color: #222; }
+header h1 { font-size: 1.4em; margin: 0 0 1em; }
+a { color: #2a5db0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.note-list { list-style: none; padding: 0; }
+.note-list li { padding: .5em 0; border-bottom: 1px solid #eee; }
+small { color: #888; }

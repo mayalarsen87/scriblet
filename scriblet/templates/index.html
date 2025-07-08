@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>notes</h2>
+<ul class="note-list">
+{% for n in notes %}
+  <li><a href="#">{{ n['title'] }}</a> <small>{{ n['updated_at'] }}</small></li>
+{% else %}
+  <li><em>no notes yet</em></li>
+{% endfor %}
+</ul>
+{% endblock %}
