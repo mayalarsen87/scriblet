@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if note %}edit note{% else %}new note{% endif %}</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  <p><input type="text" name="title" value="{{ note['title'] if note else '' }}" placeholder="title" autofocus></p>
+  <p><textarea name="body" rows="18" cols="80">{{ note['body'] if note else '' }}</textarea></p>
+  <p><button type="submit">save</button></p>
+</form>
+{% endblock %}

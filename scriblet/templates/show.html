@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ note['title'] }} - scriblet{% endblock %}
+{% block content %}
+<article>
+  <h2>{{ note['title'] }}</h2>
+  <div class="body">{{ note['body'] }}</div>
+  <p><a href="{{ url_for('notes.edit', slug=note['slug']) }}">edit</a></p>
+  <form method="post" action="{{ url_for('notes.delete', slug=note['slug']) }}">
+    <button type="submit">delete</button>
+  </form>
+</article>
+{% endblock %}
