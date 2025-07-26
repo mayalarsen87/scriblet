@@ -3,7 +3,7 @@
 {% block content %}
 <article>
   <h2>{{ note['title'] }}</h2>
-  <div class="body">{{ note['body'] }}</div>
+  <div class="body md">{{ body_html|safe }}</div>
   <p><a href="{{ url_for('notes.edit', slug=note['slug']) }}">edit</a></p>
   <form method="post" action="{{ url_for('notes.delete', slug=note['slug']) }}">
     <button type="submit">delete</button>

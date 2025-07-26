@@ -1,8 +1,16 @@
 from flask import Blueprint, render_template, request, redirect, url_for, abort
 from slugify import slugify
+import markdown as md
 from .db import get_db
 
 bp = Blueprint("notes", __name__)
+
+_MD = md.Markdown(extensions=["fenced_code", "tables", "nl2br"])
+
+
+def render_md(text):
+    _MD.reset()
+    return _MD.convert(text or "")
 
 
 def _unique_slug(db, base):
@@ -29,7 +37,8 @@ def show(slug):
     note = db.execute("SELECT * FROM notes WHERE slug = ?", (slug,)).fetchone()
     if not note:
         abort(404)
-    return render_template("show.html", note=note)
+    body_html = render_md(note["body"])
+    return render_template("show.html", note=note, body_html=body_html)
 
 
 @bp.route("/new", methods=("GET", "POST"))
@@ -41,7 +50,7 @@ def new():
             return render_template("edit.html", error="title required", note=None)
         db = get_db()
         slug = _unique_slug(db, slugify(title) or "note")
-        cur = db.execute(
+        db.execute(
             "INSERT INTO notes (title, slug, body) VALUES (?, ?, ?)",
             (title, slug, body),
         )
