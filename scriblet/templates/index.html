@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>notes</h2>
+<h2>notes{% if current_tag %} <small>#{{ current_tag }}</small>{% endif %}</h2>
+{% if all_tags %}
+<p class="tags">
+{% for t in all_tags %}
+<a href="{{ url_for('notes.index', tag=t['name']) }}">#{{ t['name'] }}</a>
+{% endfor %}
+{% if current_tag %}<a href="{{ url_for('notes.index') }}">clear</a>{% endif %}
+</p>
+{% endif %}
+<p><a href="{{ url_for('notes.new') }}">+ new note</a></p>
 <ul class="note-list">
 {% for n in notes %}
-  <li><a href="#">{{ n['title'] }}</a> <small>{{ n['updated_at'] }}</small></li>
+  <li><a href="{{ url_for('notes.show', slug=n['slug']) }}">{{ n['title'] }}</a> <small>{{ n['updated_at'] }}</small></li>
 {% else %}
   <li><em>no notes yet</em></li>
 {% endfor %}

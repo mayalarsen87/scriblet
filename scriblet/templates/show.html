@@ -3,8 +3,16 @@
 {% block content %}
 <article>
   <h2>{{ note['title'] }}</h2>
+  {% if tags %}
+  <p class="tags">
+  {% for t in tags %}<a href="{{ url_for('notes.index', tag=t) }}">#{{ t }}</a>{% endfor %}
+  </p>
+  {% endif %}
   <div class="body md">{{ body_html|safe }}</div>
-  <p><a href="{{ url_for('notes.edit', slug=note['slug']) }}">edit</a></p>
+  <p>
+    <a href="{{ url_for('notes.edit', slug=note['slug']) }}">edit</a> ·
+    <a href="{{ url_for('notes.export', slug=note['slug']) }}">export .md</a>
+  </p>
   <form method="post" action="{{ url_for('notes.delete', slug=note['slug']) }}">
     <button type="submit">delete</button>
   </form>
