@@ -3,6 +3,7 @@ from slugify import slugify
 import markdown as md
 from .db import get_db
 from .tags import parse_tags, set_tags, get_tags
+from .export import export_markdown
 
 bp = Blueprint("notes", __name__)
 
@@ -52,6 +53,18 @@ def show(slug):
     body_html = render_md(note["body"])
     tags = get_tags(note["id"])
     return render_template("show.html", note=note, body_html=body_html, tags=tags)
+
+
+@bp.route("/n/<slug>/export")
+def export(slug):
+    db = get_db()
+    note = db.execute("SELECT id FROM notes WHERE slug = ?", (slug,)).fetchone()
+    if not note:
+        abort(404)
+    resp = export_markdown(note["id"])
+    if resp is None:
+        abort(404)
+    return resp
 
 
 @bp.route("/new", methods=("GET", "POST"))
