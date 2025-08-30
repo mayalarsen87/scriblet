@@ -15,13 +15,17 @@ def render_md(text):
     return _MD.convert(text or "")
 
 
-def _unique_slug(db, base):
+def _unique_slug(db, base, ignore_id=None):
     slug = base
     i = 2
-    while db.execute("SELECT 1 FROM notes WHERE slug = ?", (slug,)).fetchone():
+    while True:
+        row = db.execute(
+            "SELECT id FROM notes WHERE slug = ?", (slug,)
+        ).fetchone()
+        if not row or (ignore_id and row["id"] == ignore_id):
+            return slug
         slug = f"{base}-{i}"
         i += 1
-    return slug
 
 
 @bp.route("/")
@@ -99,13 +103,14 @@ def edit(slug):
         tags_raw = request.form.get("tags", "")
         if not title:
             return render_template("edit.html", note=note, error="title required")
+        new_slug = _unique_slug(db, slugify(title) or "note", ignore_id=note["id"])
         db.execute(
-            "UPDATE notes SET title=?, body=?, updated_at=datetime('now') WHERE id=?",
-            (title, body, note["id"]),
+            "UPDATE notes SET title=?, slug=?, body=?, updated_at=datetime('now') WHERE id=?",
+            (title, new_slug, body, note["id"]),
         )
         db.commit()
         set_tags(note["id"], parse_tags(tags_raw))
-        return redirect(url_for("notes.show", slug=slug))
+        return redirect(url_for("notes.show", slug=new_slug))
     existing = ", ".join(get_tags(note["id"]))
     return render_template("edit.html", note=note, tags_str=existing)
 
