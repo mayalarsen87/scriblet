@@ -124,3 +124,13 @@ def delete(slug):
     db.execute("DELETE FROM notes WHERE id = ?", (note["id"],))
     db.commit()
     return redirect(url_for("notes.index"))
+
+
+from .search import search_notes
+
+
+@bp.route("/search")
+def search():
+    q = request.args.get("q", "")
+    results = search_notes(q)
+    return render_template("search.html", q=q, results=results)

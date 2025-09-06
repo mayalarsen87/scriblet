@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>search</h2>
+<form method="get">
+  <input type="text" name="q" value="{{ q }}" autofocus placeholder="search title or body">
+  <button type="submit">go</button>
+</form>
+{% if q %}
+<p>{{ results|length }} result(s)</p>
+<ul class="note-list">
+{% for n in results %}
+  <li><a href="{{ url_for('notes.show', slug=n['slug']) }}">{{ n['title'] }}</a> <small>{{ n['updated_at'] }}</small></li>
+{% else %}
+  <li><em>no matches</em></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
