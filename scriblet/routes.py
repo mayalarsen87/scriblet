@@ -4,6 +4,7 @@ import markdown as md
 from .db import get_db
 from .tags import parse_tags, set_tags, get_tags
 from .export import export_markdown
+from .search import search_notes
 
 bp = Blueprint("notes", __name__)
 
@@ -19,9 +20,7 @@ def _unique_slug(db, base, ignore_id=None):
     slug = base
     i = 2
     while True:
-        row = db.execute(
-            "SELECT id FROM notes WHERE slug = ?", (slug,)
-        ).fetchone()
+        row = db.execute("SELECT id FROM notes WHERE slug = ?", (slug,)).fetchone()
         if not row or (ignore_id and row["id"] == ignore_id):
             return slug
         slug = f"{base}-{i}"
@@ -69,6 +68,11 @@ def export(slug):
     if resp is None:
         abort(404)
     return resp
+
+
+@bp.route("/preview", methods=("POST",))
+def preview():
+    return render_md(request.form.get("body", ""))
 
 
 @bp.route("/new", methods=("GET", "POST"))
@@ -124,9 +128,6 @@ def delete(slug):
     db.execute("DELETE FROM notes WHERE id = ?", (note["id"],))
     db.commit()
     return redirect(url_for("notes.index"))
-
-
-from .search import search_notes
 
 
 @bp.route("/search")

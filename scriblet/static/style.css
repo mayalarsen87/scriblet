@@ -5,3 +5,10 @@ a:hover { text-decoration: underline; }
 .note-list { list-style: none; padding: 0; }
 .note-list li { padding: .5em 0; border-bottom: 1px solid #eee; }
 small { color: #888; }
+
+.split { display: flex; gap: 1em; }
+.split textarea, .split #preview { flex: 1; min-height: 300px; border: 1px solid #ddd; padding: .5em; }
+#preview { background: #fafafa; overflow: auto; }
+nav { font-size: .9em; }
+.tags a { margin-right: .4em; }
+.error { color: #b00; }
