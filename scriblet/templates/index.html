@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>notes{% if current_tag %} <small>#{{ current_tag }}</small>{% endif %}</h2>
+<h2>notes{% if current_tag %} <small>#{{ current_tag }}</small>{% endif %} <small>({{ notes|length }})</small></h2>
 {% if all_tags %}
 <p class="tags">
 {% for t in all_tags %}
