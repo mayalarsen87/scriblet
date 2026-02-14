@@ -16,3 +16,8 @@ def test_parse_tags_lowercase():
 def test_parse_tags_empty():
     assert parse_tags("") == []
     assert parse_tags(None) == []
+
+
+def test_parse_tags_dedup():
+    from scriblet.tags import parse_tags
+    assert parse_tags("work work urgent") == ["work", "urgent"]

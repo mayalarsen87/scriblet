@@ -4,8 +4,12 @@ from .db import get_db
 def parse_tags(raw):
     if not raw:
         return []
+    seen = []
     parts = [p.strip().lower() for p in raw.replace(",", " ").split()]
-    return [p for p in parts if p]
+    for p in parts:
+        if p and p not in seen:
+            seen.append(p)
+    return seen
 
 
 def set_tags(note_id, tag_names):
